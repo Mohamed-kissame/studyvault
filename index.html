@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyVault | Learning Manager</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="StudyVault home">
+          <span class="brand-icon" aria-hidden="true">SV</span>
+          <span
+            >StudyVault<span class="brand-subtitle"
+              >Learning manager</span
+            ></span
+          >
+        </a>
+        <div class="header-actions">
+          <label class="sr-only" for="themeSelect">Color theme</label>
+          <select id="themeSelect" class="theme-select">
+            <option value="light">Light theme</option>
+            <option value="dark">Dark theme</option>
+          </select>
+          <div
+            id="profileContainer"
+            class="profile-container"
+            aria-label="Visitor profile"
+          ></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="overview" aria-labelledby="pageTitle">
+        <div>
+          <h1 id="pageTitle">Study dashboard</h1>
+
+          <div id="welcomeContainer" class="welcome-container"></div>
+        </div>
+        <div class="local-label">
+          <span class="local-dot"></span> Browser-local data
+        </div>
+      </section>
+
+      <section
+        id="statsContainer"
+        class="stats-grid"
+        aria-label="Study task statistics"
+      ></section>
+
+      <div class="workspace-grid">
+        <section class="panel composer" aria-labelledby="formTitle">
+          <div class="panel-heading">
+            <h2 id="formTitle">New study task</h2>
+            <p>Plan what you want to learn next.</p>
+          </div>
+
+          <form id="taskForm">
+            <div class="field">
+              <label for="taskTitle">Task title</label>
+              <input
+                id="taskTitle"
+                type="text"
+                placeholder="e.g. Practice IndexedDB"
+                maxlength="120"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="taskCourse">Course</label>
+              <select id="taskCourse" required>
+                <option value="" disabled selected>Select a course</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="CSS">CSS</option>
+                <option value="C#">C#</option>
+                <option value="SQL">SQL</option>
+                <option value="Backend">Backend</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="taskDueDate">Due date</label>
+              <input id="taskDueDate" type="date" required />
+            </div>
+
+            <div class="field">
+              <label for="taskStatus">Status</label>
+              <select id="taskStatus">
+                <option value="Pending">Pending</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button
+                id="saveTaskBtn"
+                class="button button-primary"
+                type="submit"
+              >
+                + Add task
+              </button>
+              <button
+                id="cancelEditBtn"
+                class="button button-secondary"
+                type="button"
+                hidden
+              >
+                Cancel edit
+              </button>
+            </div>
+          </form>
+
+          <div
+            id="formFeedback"
+            class="feedback"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </section>
+
+        <section class="panel tasks-panel" aria-labelledby="tasksTitle">
+          <div class="panel-heading task-heading">
+            <div>
+              <h2 id="tasksTitle">My study tasks</h2>
+              <p>Search, manage and track your learning.</p>
+            </div>
+            <button
+              id="showAllBtn"
+              class="button button-secondary"
+              type="button"
+            >
+              Show all
+            </button>
+          </div>
+
+          <div class="filters">
+            <div class="filter-group">
+              <div class="field">
+                <label for="courseFilter">Filter by course</label>
+                <select id="courseFilter">
+                  <option value="" selected>Choose course</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="CSS">CSS</option>
+                  <option value="C#">C#</option>
+                  <option value="SQL">SQL</option>
+                  <option value="Backend">Backend</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <button
+                id="courseFilterBtn"
+                class="button button-secondary"
+                type="button"
+              >
+                Filter
+              </button>
+            </div>
+            <div class="filter-group">
+              <div class="field">
+                <label for="statusFilter">Filter by status</label>
+                <select id="statusFilter">
+                  <option value="" selected>Choose status</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <button
+                id="statusFilterBtn"
+                class="button button-secondary"
+                type="button"
+              >
+                Filter
+              </button>
+            </div>
+          </div>
+
+          <div class="date-filters">
+            <h3>Search by due date</h3>
+            <div class="date-grid">
+              <div class="field">
+                <label for="dateFrom">From</label>
+                <input id="dateFrom" type="date" />
+              </div>
+              <div class="field">
+                <label for="dateTo">To</label>
+                <input id="dateTo" type="date" />
+              </div>
+              <div class="field">
+                <label for="sortDirection">Date order</label>
+                <select id="sortDirection">
+                  <option value="next">Earliest first</option>
+                  <option value="prev">Latest first</option>
+                </select>
+              </div>
+            </div>
+            <button
+              id="dateSearchBtn"
+              class="button button-secondary"
+              type="button"
+            >
+              Search dates
+            </button>
+          </div>
+
+          <div
+            id="resultsContainer"
+            class="results-container"
+            aria-live="polite"
+          ></div>
+
+          <div
+            id="tasksContainer"
+            class="task-list"
+            aria-live="polite"
+            aria-label="Study tasks"
+          ></div>
+
+          <div
+            id="taskFeedback"
+            class="feedback"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </section>
+      </div>
+
+      <section class="panel preferences" aria-labelledby="preferencesTitle">
+        <div class="panel-heading">
+          <h2 id="preferencesTitle">Visitor preferences</h2>
+          <p>Remember your display name on this browser.</p>
+        </div>
+        <form id="visitorForm" class="visitor-form">
+          <div class="field">
+            <label for="visitorName">Display name</label>
+            <input
+              id="visitorName"
+              type="text"
+              placeholder="Your name"
+              maxlength="60"
+              required
+            />
+          </div>
+          <button
+            id="saveVisitorBtn"
+            class="button button-primary"
+            type="submit"
+          >
+            Save name
+          </button>
+          <button
+            id="forgetVisitorBtn"
+            class="button button-secondary"
+            type="button"
+          >
+            Forget name
+          </button>
+        </form>
+        <div
+          id="visitorFeedback"
+          class="feedback"
+          role="status"
+          aria-live="polite"
+        ></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      StudyVault · Your learning, on your device.
+    </footer>
+  </body>
+</html>
